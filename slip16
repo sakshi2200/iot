@@ -1,0 +1,46 @@
+#q1
+interface Observer {
+void update(int number);
+}
+class Subject {
+Observer[] observers = new Observer[3];
+int count = 0;
+int number;
+public void addObserver(Observer observer) {
+observers[count++] = observer;
+}
+public void setNumber(int number) {
+this.number = number;
+for (int i = 0; i < count; i++) {
+observers[i].update(number);
+} } }
+class BinaryObserver implements Observer {
+public void update(int number) {
+System.out.println("Binary: " +
+Integer.toBinaryString(number));
+}
+}
+class OctalObserver implements Observer {
+public void update(int number) {
+System.out.println("Octal: " +
+Integer.toOctalString(number));
+}
+}
+class HexObserver implements Observer {
+public void update(int number) {
+System.out.println("Hexadecimal: " +
+Integer.toHexString(number).toUpperCase());
+}
+}
+public class Main {
+public static void main(String[] args) {
+Subject subject = new Subject();
+subject.addObserver(new BinaryObserver());
+subject.addObserver(new OctalObserver());
+subject.addObserver(new HexObserver());
+System.out.println("Decimal Number: 25");
+subject.setNumber(25);
+System.out.println("\nDecimal Number Changed: 50");
+subject.setNumber(50);
+}
+}
