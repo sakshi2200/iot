@@ -1,0 +1,37 @@
+#q1
+class Volt {
+private int volts;
+Volt(int volts) {
+this.volts = volts;
+}
+int getVolts() {
+return volts;
+}
+}
+class Socket {
+public Volt getVolt() {
+return new Volt(120);
+}
+}
+class SocketAdapter extends Socket {
+public Volt get3Volt() {
+return new Volt(3);
+}
+public Volt get12Volt() {
+return new Volt(12);
+}
+public Volt get120Volt() {
+return getVolt();
+}
+}
+public class Main {
+public static void main(String[] args) {
+SocketAdapter adapter = new SocketAdapter();
+Volt v3 = adapter.get3Volt();
+Volt v12 = adapter.get12Volt();
+Volt v120 = adapter.get120Volt();
+System.out.println("3 Volts = " + v3.getVolts() + "V");
+System.out.println("12 Volts = " + v12.getVolts() + "V");
+System.out.println("120 Volts = " + v120.getVolts() + "V");
+}
+}
