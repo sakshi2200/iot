@@ -44,3 +44,25 @@ station.setMeasurement(30.5f, 65.0f, 1013.2f);
 station.setMeasurement(32.0f, 70.0f, 1012.5f);
 }
 }
+
+
+#q2
+const int VIBRATION_PIN = 7;
+const int LED_PIN = 13;
+void setup() {
+Serial.begin(9600);
+pinMode(VIBRATION_PIN, INPUT);
+pinMode(LED_PIN, OUTPUT);
+Serial.println("--- PROTEUS VIBRATION MONITOR ACTIVE ---");
+}
+void loop() {
+int sensorState = digitalRead(VIBRATION_PIN);
+if (sensorState == HIGH) {
+digitalWrite(LED_PIN, HIGH);
+Serial.println("[ALERT] Vibration Detected!");
+} else {
+digitalWrite(LED_PIN, LOW);
+Serial.println("Status: Clear");
+}
+delay(200);
+}
