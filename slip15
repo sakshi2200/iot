@@ -1,0 +1,80 @@
+#q1
+class DVDPlayer {
+public void on() {
+System.out.println("DVD Player is ON");
+}
+public void play() {
+System.out.println("DVD is playing");
+}
+public void off() {
+System.out.println("DVD Player is OFF");
+}
+}
+class Projector {
+public void on() {
+System.out.println("Projector is ON");
+}
+public void off() {
+System.out.println("Projector is OFF");
+}
+}
+class SoundSystem {
+public void on() {
+System.out.println("Sound System is ON");
+}
+public void setVolume() {
+System.out.println("Volume is set to 10");
+}
+public void off() {
+System.out.println("Sound System is OFF");
+}
+}
+class Screen {
+public void down() {
+System.out.println("Screen is DOWN");
+}
+public void up() {
+System.out.println("Screen is UP");
+}
+}
+class HomeTheaterFacade {
+DVDPlayer dvd;
+Projector projector;
+SoundSystem sound;
+Screen screen;
+HomeTheaterFacade(DVDPlayer dvd, Projector projector,
+SoundSystem sound, Screen screen) {
+this.dvd = dvd;
+this.projector = projector;
+this.sound = sound;
+this.screen = screen;
+}
+public void watchMovie() {
+System.out.println("\nStarting Home Theater...");
+screen.down();
+projector.on();
+sound.on();
+sound.setVolume();
+dvd.on();
+dvd.play();
+}
+public void endMovie() {
+System.out.println("\nShutting Down Home Theater...");
+dvd.off();
+sound.off();
+projector.off();
+screen.up();
+}
+}
+public class Main {
+public static void main(String[] args) {
+DVDPlayer dvd = new DVDPlayer();
+Projector projector = new Projector();
+SoundSystem sound = new SoundSystem();
+Screen screen = new Screen();
+HomeTheaterFacade home =
+new HomeTheaterFacade(dvd, projector, sound, screen)
+home.watchMovie();
+home.endMovie();
+}
+}
