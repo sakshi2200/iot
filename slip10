@@ -66,3 +66,40 @@ duck.performFly();
 duck.performQuack();
 }
 }
+
+
+#q2
+A)
+For:
+name = input("Enter your name: ")
+n = int(input("Enter how many times to print: "))
+for i in range(n):
+print(name)
+While:
+name = input("Enter your name: ")
+n = int(input("Enter how many times to print: "))
+i = 0
+while i < n:
+print(name)
+i += 1
+B) try:
+a = int(input("Enter first number: "))
+b = int(input("Enter second number: "))
+result = a / b
+print("Division =", result)
+except ZeroDivisionError:
+print("Error: Division by zero is not allowed.")
+C)
+import time
+from datetime import datetime
+for i in range(10):
+current_time = datetime.now().strftime("%H:%M:%S")
+print("Current Time:", current_time)
+time.sleep(10)
+D) file = open("sample.txt", "r")
+line_no = 1
+for line in file:
+words = line.split()
+print("Line", line_no, "Word Count:", len(words))
+line_no += 1
+file.close()
