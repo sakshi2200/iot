@@ -78,3 +78,25 @@ home.watchMovie();
 home.endMovie();
 }
 }
+
+
+#q2
+const int TOUCH_PIN = 2;
+const int LED_PIN = 13;
+void setup() {
+Serial.begin(9600);
+pinMode(TOUCH_PIN, INPUT);
+pinMode(LED_PIN, OUTPUT);
+}
+void loop() {
+int sensorState = digitalRead(TOUCH_PIN);
+if (sensorState == HIGH) {
+digitalWrite(LED_PIN, HIGH);
+Serial.println("Finger detected!");
+}
+else {
+digitalWrite(LED_PIN, LOW);
+Serial.println("No finger.");
+}
+delay(200);
+}
