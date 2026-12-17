@@ -1,0 +1,49 @@
+#q1
+interface Car {
+void assemble();
+}
+class BasicCar implements Car {
+public void assemble() {
+System.out.println("Basic Car is assembled.");
+}
+}
+class CarDecorator implements Car {
+protected Car car;
+CarDecorator(Car car) {
+this.car = car;
+}
+public void assemble() {
+car.assemble();
+}
+}
+class SportsCar extends CarDecorator {
+SportsCar(Car car) {
+super(car);
+}
+public void assemble() {
+super.assemble();
+System.out.println("Adding Sports Car features.");
+}
+}
+class LuxuryCar extends CarDecorator {
+LuxuryCar(Car car) {
+super(car);
+}
+public void assemble() {
+super.assemble();
+System.out.println("Adding Luxury Car features.");
+}
+}
+public class Main {
+public static void main(String[] args) {
+Car basicCar = new BasicCar();
+System.out.println("Basic Car:");
+basicCar.assemble();
+System.out.println("\nSports Car:");
+Car sportsCar = new SportsCar(new BasicCar());
+sportsCar.assemble();
+System.out.println("\nLuxury Car:");
+Car luxuryCar = new LuxuryCar(new BasicCar());
+luxuryCar.assemble();
+}
+}
