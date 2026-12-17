@@ -1,0 +1,32 @@
+#q1
+import java.util.*;
+class EnumerationIterator implements Iterator {
+Enumeration enumeration;
+public EnumerationIterator(Enumeration enumeration) {
+this.enumeration = enumeration;
+}
+public boolean hasNext() {
+return enumeration.hasMoreElements();
+}
+public Object next() {
+return enumeration.nextElement();
+}
+public void remove() {
+throw new UnsupportedOperationException();
+}
+}
+public class AdapterDemo {
+public static void main(String[] args) {
+Vector<String> v = new Vector<String>();
+v.add("Java");
+v.add("Python");
+v.add("C++");
+v.add("PHP");
+Enumeration<String> e = v.elements();
+Iterator i = new EnumerationIterator(e);
+System.out.println("Elements using Iterator:");
+while (i.hasNext()) {
+System.out.println(i.next());
+}
+}
+}
