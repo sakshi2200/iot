@@ -1,0 +1,70 @@
+#q1
+interface Command {
+void execute();
+void undo();
+}
+class CeilingFan {
+String speed = "OFF";
+public void high() {
+speed = "HIGH";
+System.out.println("Ceiling Fan Speed: HIGH");
+}
+public void medium() {
+speed = "MEDIUM";
+System.out.println("Ceiling Fan Speed: MEDIUM");
+}
+public void low() {
+speed = "LOW";
+System.out.println("Ceiling Fan Speed: LOW");
+}
+public void off() {
+speed = "OFF";
+System.out.println("Ceiling Fan is OFF");
+}
+}
+class FanHighCommand implements Command {
+CeilingFan fan;
+String previousSpeed;
+public FanHighCommand(CeilingFan fan) {
+this.fan = fan;
+}
+public void execute() {
+previousSpeed = fan.speed;
+fan.high();
+}
+public void undo() {
+restoreSpeed();
+}
+private void restoreSpeed() {
+if (previousSpeed.equals("HIGH"))
+fan.high();
+else if (previousSpeed.equals("MEDIUM"))
+fan.medium();
+else if (previousSpeed.equals("LOW"))
+fan.low();
+else
+fan.off();
+}
+}
+class RemoteControl {
+Command command;
+public void setCommand(Command command) {
+this.command = command;
+}
+public void pressButton() {
+command.execute();
+}
+public void pressUndo() {
+command.undo();
+}
+}
+public class CeilingFanTest {
+public static void main(String[] args) {
+CeilingFan fan = new CeilingFan();
+FanHighCommand highCommand = new FanHighCommand(fan);
+RemoteControl remote = new RemoteControl();
+remote.setCommand(highCommand);
+remote.pressButton();
+remote.pressUndo();
+}
+}
