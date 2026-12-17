@@ -1,0 +1,91 @@
+#q1
+interface Command {
+void execute();
+}
+class Light {
+public void on() {
+System.out.println("Light is ON");
+}
+public void off() {
+System.out.println("Light is OFF");
+}
+}
+class GarageDoor {
+public void up() {
+System.out.println("Garage Door is UP");
+}
+}
+class Stereo {
+public void on() {
+System.out.println("Stereo is ON");
+}
+public void setCD() {
+System.out.println("Stereo is set for CD");
+}
+public void setVolume(int volume) {
+System.out.println("Stereo volume is " + volume);
+}
+}
+class LightOnCommand implements Command {
+Light light;
+LightOnCommand(Light light) {
+this.light = light;
+}
+public void execute() {
+light.on();
+}
+}
+class LightOffCommand implements Command {
+Light light;
+LightOffCommand(Light light) {
+this.light = light;
+}
+public void execute() {
+light.off();
+}
+}
+class GarageDoorUpCommand implements Command {
+GarageDoor garage;
+GarageDoorUpCommand(GarageDoor garage) {
+this.garage = garage;
+}
+public void execute() {
+garage.up();
+}
+}
+class StereoOnWithCDCommand implements Command {
+Stereo stereo;
+StereoOnWithCDCommand(Stereo stereo) {
+this.stereo = stereo;
+}
+public void execute() {
+stereo.on();
+stereo.setCD();
+stereo.setVolume(10);
+}
+}
+class RemoteControl {
+Command command;
+public void setCommand(Command command) {
+this.command = command;
+}
+public void pressButton() {
+command.execute();
+}
+}
+public class Main {
+public static void main(String[] args) {
+RemoteControl remote = new RemoteControl();
+Light light = new Light();
+GarageDoor garage = new GarageDoor();
+Stereo stereo = new Stereo();
+remote.setCommand(new LightOnCommand(light));
+remote.pressButton();
+remote.setCommand(new LightOffCommand(light));
+remote.pressButton();
+remote.setCommand(new GarageDoorUpCommand(garage));
+remote.pressButton();
+remote.setCommand(new StereoOnWithCDCommand(stereo));
+remote.pressButton();
+}
+}
