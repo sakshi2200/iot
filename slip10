@@ -1,0 +1,68 @@
+#q1
+interface FlyBehavior {
+void fly();
+}
+interface QuackBehavior {
+void quack();
+}
+class FlyWithWings implements FlyBehavior {
+public void fly() {
+System.out.println("Duck is flying with wings");
+}
+}
+class FlyNoWay implements FlyBehavior {
+public void fly() {
+System.out.println("Duck cannot fly");
+}
+}
+class Quack implements QuackBehavior {
+public void quack() {
+System.out.println("Duck is quacking");
+}
+}
+class Squeak implements QuackBehavior {
+public void quack() {
+System.out.println("Duck is squeaking");
+}
+}
+class MuteQuack implements QuackBehavior {
+public void quack() {
+System.out.println("Duck is silent");
+}
+}
+class Duck {
+FlyBehavior flyBehavior;
+QuackBehavior quackBehavior;
+Duck(FlyBehavior fly, QuackBehavior quack) {
+flyBehavior = fly;
+quackBehavior = quack;
+}
+void performFly() {
+flyBehavior.fly();
+}
+void performQuack() {
+quackBehavior.quack();
+}
+void setFlyBehavior(FlyBehavior fb) {
+flyBehavior = fb;
+}
+void setQuackBehavior(QuackBehavior qb) {
+quackBehavior = qb;
+}
+}
+public class Main {
+public static void main(String[] args) {
+Duck duck = new Duck(
+new FlyWithWings(),
+new Quack()
+);
+System.out.println("Initial Duck Behavior:");
+duck.performFly();
+duck.performQuack();
+System.out.println("\nChanging Duck Behavior:");
+duck.setFlyBehavior(new FlyNoWay());
+duck.setQuackBehavior(new Squeak());
+duck.performFly();
+duck.performQuack();
+}
+}
