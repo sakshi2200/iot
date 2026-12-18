@@ -27,3 +27,55 @@ System.out.print((char) c);
 in.close();
 }
 }
+
+
+#q2
+
+A)
+name = input("Enter your name: ")
+print("Hello", name)
+
+B)
+a = float(input("Enter first number: "))
+b = float(input("Enter second number: "))
+
+print("Sum =", a + b)
+print("Difference =", a - b)
+print("Product =", a * b)
+
+if b != 0:
+    print("Division =", a / b)
+else:
+    print("Division is not possible")
+
+C)
+str = input("Enter a string: ")
+
+words = str.split()
+
+print("Number of words =", len(words))
+print("Number of characters =", len(str))
+
+
+D)
+import math
+
+shape = input("Enter shape (rectangle/triangle/circle): ")
+
+if shape == "rectangle":
+    l = float(input("Enter length: "))
+    b = float(input("Enter breadth: "))
+    print("Area of rectangle =", l * b)
+
+elif shape == "triangle":
+    b = float(input("Enter base: "))
+    h = float(input("Enter height: "))
+    print("Area of triangle =", 0.5 * b * h)
+
+elif shape == "circle":
+    r = float(input("Enter radius: "))
+    print("Area of circle =", math.pi * r * r)
+
+else:
+    print("Invalid shape")
+
