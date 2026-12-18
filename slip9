@@ -1,3 +1,42 @@
+#q1
+import org.springframework.stereotype.Controller;
+import org.springframework.ui.Model;
+import org.springframework.web.bind.annotation.*;
+
+@Controller
+public class HRApplication {
+
+    @GetMapping("/employee")
+    public String showForm(Model model) {
+        model.addAttribute("employee", new Employee());
+        return "employee";
+    }
+
+    @PostMapping("/save")
+    public String saveEmployee(@RequestParam int id,
+                               @RequestParam String name,
+                               @RequestParam String department,
+                               @RequestParam double salary,
+                               Model model) {
+
+        model.addAttribute("id", id);
+        model.addAttribute("name", name);
+        model.addAttribute("department", department);
+        model.addAttribute("salary", salary);
+
+        return "success";
+    }
+
+    public static class Employee {
+        int id;
+        String name;
+        String department;
+        double salary;
+    }
+}
+
+
+
 #q2
 A)
 name = input("Enter your name: ")
